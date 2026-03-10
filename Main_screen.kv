@@ -1,0 +1,38 @@
+<MainScreen>:
+    FloatLayout:
+
+        #************************************************* TOP BAR *****************************************************
+        MDTopAppBar:
+            title: "Bem - Vindo!"
+            elevation: 1
+            pos_hint: {'top': 1}
+
+        #*************************************************** LOGO ******************************************************
+        Image:
+            source: "images/DoseCertaLogo2.png"
+            size_hint: (0.8, 0.8)
+            pos_hint: {'center_x': 0.5, 'center_y':0.7}
+            fit_mode: "contain"
+
+        #************************************************** SLOGAN *****************************************************
+        MDLabel:
+            text: "O aplicativo que cuida do"
+            font_size: "17sp"
+            halign: 'center'
+            pos_hint: {'center_x': 0.5, 'center_y':0.50}
+
+        MDLabel:
+            text: "seu tempo e da sua saúde."
+            font_size: "17sp"
+            halign: 'center'
+            pos_hint: {'center_x': 0.5, 'center_y':0.45}
+
+        #************************************************* INICIAR *****************************************************
+        MDRaisedButton:
+            text: "Iniciar"
+            pos_hint: {'center_x': 0.5, 'center_y':0.20}
+            size_hint_x: 0.7
+            elevation: 2
+            on_release:
+                app.root.current = "cadastro"
+

@@ -1,0 +1,170 @@
+
+<CadastroScreen>:
+    FloatLayout:
+        #********************************************* IMAGEM DE FUNDO *************************************************
+        Image:
+            source: "images/DoseCerta_Fundo.jpg"
+            size_hint: (2.5, 2.5)
+            allow_stretch: True
+            keep_ratio: True
+            pos_hint: {'center_x': 0.52, 'center_y':0.5}
+
+        #************************************************* TOP BAR *****************************************************
+        MDTopAppBar:
+            title: "Cadastrar Medicamento"
+            elevation: 1
+            halign: "center"
+            pos_hint: {'top': 1}
+            right_action_items: [["home", lambda x: setattr(app.root, "current", "main")]]
+
+        #********************************************* NOME MEDICAMENTO ************************************************
+        MDTextField:
+            id: nome_remedio
+            hint_text: "Nome do Medicamento"
+            pos_hint: {'center_x': 0.46, 'center_y':0.7}
+            size_hint_x: 0.75
+
+        MDIconButton:
+            pos_hint: {'center_x': 0.9, 'center_y':0.7}
+            size_hint_x: 0.3
+            icon: 'help-circle-outline'
+            icon_size: "25sp"
+            elevation: 1
+            on_release:
+                app.Dialog_nome()
+
+        #************************************************ HORA/MINUTO **************************************************
+        MDTextField:
+            id: hora_remedio
+            hint_text: "Hora"
+            pos_hint: {'center_x': 0.15, 'center_y':0.5}
+            size_hint_x: 0.1
+            input_filter: "int"
+            max_text_length: 2
+
+        MDLabel:
+            pos_hint: {'center_x': 0.23, 'center_y':0.5}
+            halign: "center"
+            font_style: "H6"
+            text: ":"
+
+        MDTextField:
+            id: minuto_remedio
+            hint_text: "Minuto"
+            pos_hint: {'center_x': 0.32, 'center_y':0.5}
+            size_hint_x: 0.1
+            input_filter: "int"
+            max_text_length: 2
+
+        MDIconButton:
+            pos_hint: {'center_x': 0.53, 'center_y':0.5}
+            size_hint_x: 0.3
+            icon: 'help-circle-outline'
+            icon_size: "25sp"
+            elevation: 1
+            on_release:
+                app.Dialog_hora()
+
+        #************************************************* MENSAGENS ***************************************************
+        MDLabel:
+            id: error_label
+            text: ""
+            font_style: "H6"
+            theme_text_color: "Custom"
+            text_color: 1, 0, 0, 1   # vermelho
+            halign: "center"
+            pos_hint: {'center_x': 0.5, 'center_y': 0.38}
+            size_hint_x: 0.8
+
+        MDLabel:
+            id: ok_label
+            font_style: "H6"
+            text: ""
+            theme_text_color: "Custom"
+            text_color: 0.07, 0.6, 0.07, 1   # verde
+            halign: "center"
+            pos_hint: {'center_x': 0.5, 'center_y': 0.38}
+            size_hint_x: 0.8
+
+        #*********************************************** BOTÃO SALVAR **************************************************
+        MDRaisedButton:
+            text: "Salvar"
+            pos_hint: {'center_x': 0.5, 'center_y':0.30}
+            size_hint_x: 0.7
+            elevation: 2
+            on_release:
+                app.salvarRemedio()
+
+        #*********************************************** BOTTOM BAR ****************************************************
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: "90dp"
+            spacing: "5dp"
+            pos_hint: {"center_x": 0.5, "y": 0.0}
+            padding: "5dp"
+            md_bg_color: 0.129, 0.588, 0.953, 1
+            pos_hint: {"x": 0, "y": 0}
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_x: 1
+                width: self.minimum_width
+                spacing: "1dp"
+                MDIconButton:
+                    icon: "pill"
+                    pos_hint: {'center_x': 0.5, 'center_y':0.5}
+                    size_hint_y: 2
+                    size_hint_x: 0.9
+                    icon_size: "35sp"
+                    theme_icon_color: "Custom"
+                    icon_color: 0.12, 0.49, 0.95, 1
+                    md_bg_color: 1,1,1,1
+                    on_release: app.root.current = "cadastro"
+                MDLabel:
+                    text: "Cadastrar"
+                    font_style: "Subtitle1"
+                    pos_hint: {'center_x': 0.5, 'center_y':0.5}
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 1,1,1,1
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_x: 1
+                width: self.minimum_width
+                spacing: "5dp"
+                MDIconButton:
+                    icon: "magnify"
+                    pos_hint: {'center_x': 0.5, 'center_y':0.5}
+                    icon_size: "30sp"
+                    theme_icon_color: "Custom"
+                    icon_color: 0.294, 0.294, 0.294, 1
+                    on_release: app.atualizarConsulta()
+                MDLabel:
+                    text: "Consultar"
+                    pos_hint: {'center_x': 0.5, 'center_y':0.5}
+                    font_style: "Subtitle1"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0.294, 0.294, 0.294, 1
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_x: 1
+                width: self.minimum_width
+                spacing: "5dp"
+                MDIconButton:
+                    icon: "information"
+                    pos_hint: {'center_x': 0.5, 'center_y':0.5}
+                    icon_size: "30sp"
+                    theme_icon_color: "Custom"
+                    icon_color: 0.294, 0.294, 0.294, 1
+                    on_release: app.root.current = "sobre"
+                MDLabel:
+                    text: "Sobre Nós"
+                    pos_hint: {'center_x': 0.5, 'center_y':0.5}
+                    font_style: "Subtitle1"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0.294, 0.294, 0.294, 1

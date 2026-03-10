@@ -1,0 +1,115 @@
+<SobreScreen>:
+    FloatLayout:
+
+        #********************************************* IMAGEM DE FUNDO *************************************************
+        Image:
+            source: "images/DoseCerta_Fundo.jpg"
+            size_hint: (2.5, 2.5)
+            allow_stretch: True
+            keep_ratio: True
+            pos_hint: {'center_x': 0.52, 'center_y':0.5}
+
+        #************************************************* TOP BAR *****************************************************
+        MDTopAppBar:
+            title: "Sobre Nós"
+            elevation: 1
+            halign: "center"
+            pos_hint: {'top': 1}
+            right_action_items: [["home", lambda x: setattr(app.root, "current", "main")]]
+
+        #************************************************** TEXTO ******************************************************
+        MDLabel:
+            pos_hint: {'center_x': 0.5, 'center_y':0.7}
+            halign: "center"
+            font_style: "H6"
+            padding: dp(20)
+            text: "Olá, me chamo Laércio Simplicio sou aluno de Engenharia de Software pela faculdade Uninter."
+
+        MDLabel:
+            pos_hint: {'center_x': 0.5, 'center_y':0.58}
+            halign: "center"
+            font_style: "H6"
+            padding: dp(20)
+            text: "Criei esse aplicativo para ajudar a todos a nunca mais esquecerem de tomar seus medicamentos."
+
+        #********************************************** IMAGEM UNINTER *************************************************
+        Image:
+            source: "images/Uninter.png"
+            size_hint: (0.4, 0.4)
+            allow_stretch: True
+            keep_ratio: True
+            pos_hint: {'center_x': 0.5, 'center_y':0.2}
+
+        #*********************************************** BOTTOM BAR ****************************************************
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: "90dp"
+            spacing: "5dp"
+            pos_hint: {"center_x": 0.5, "y": 0.0}
+            padding: "5dp"
+            md_bg_color: 0.129, 0.588, 0.953, 1
+            pos_hint: {"x": 0, "y": 0}
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_x: 1
+                width: self.minimum_width
+                spacing: "1dp"
+                MDIconButton:
+                    icon: "pill"
+                    pos_hint: {'center_x': 0.5, 'center_y':0.5}
+                    icon_size: "30sp"
+                    theme_icon_color: "Custom"
+                    icon_color: 0.294, 0.294, 0.294, 1
+                    on_release: app.root.current = "cadastro"
+                MDLabel:
+                    text: "Cadastrar"
+                    font_style: "Subtitle1"
+                    pos_hint: {'center_x': 0.5, 'center_y':0.5}
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0.294, 0.294, 0.294, 1
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_x: 1
+                width: self.minimum_width
+                spacing: "5dp"
+                MDIconButton:
+                    icon: "magnify"
+                    pos_hint: {'center_x': 0.5, 'center_y':0.5}
+                    icon_size: "30sp"
+                    theme_icon_color: "Custom"
+                    icon_color: 0.294, 0.294, 0.294, 1
+                    on_release: app.atualizarConsulta()
+                MDLabel:
+                    text: "Consultar"
+                    pos_hint: {'center_x': 0.5, 'center_y':0.5}
+                    font_style: "Subtitle1"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0.294, 0.294, 0.294, 1
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_x: 1
+                width: self.minimum_width
+                spacing: "5dp"
+                MDIconButton:
+                    icon: "information"
+                    pos_hint: {'center_x': 0.5, 'center_y':0.5}
+                    size_hint_y: 2
+                    size_hint_x: 0.9
+                    icon_size: "35sp"
+                    theme_icon_color: "Custom"
+                    icon_color: 0.12, 0.49, 0.95, 1
+                    md_bg_color: 1,1,1,1
+                    on_release: app.root.current = "sobre"
+                MDLabel:
+                    text: "Sobre Nós"
+                    pos_hint: {'center_x': 0.5, 'center_y':0.5}
+                    font_style: "Subtitle1"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 1,1,1,1
